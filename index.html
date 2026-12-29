@@ -1,0 +1,1091 @@
+('newsletter-email').value = '';
+      document.getElementById('newsletter-msg'<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA OPTICS — Crafted for Light. Built to Endure.</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F9F7F4',
+            obsidian: '#141413',
+            stone: '#6B6862',
+            hairline: '#E6E2DC',
+            gold: '#9A7B4F',
+            'gold-light': '#B59668',
+            surface: '#F2EFE9',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            editorial: '0.18em',
+            wideui: '0.12em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Editorial refinements & custom scrollbar */
+    body {
+      background-color: #F9F7F4;
+      color: #141413;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #141413;
+      color: #F9F7F4;
+    }
+
+    /* Hide scrollbar for horizontal filter strip on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Image hover zoom */
+    .product-img-wrap img {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.045);
+    }
+
+    /* Quick add reveal */
+    .quick-action-bar {
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover .quick-action-bar {
+      transform: translateY(0);
+    }
+
+    /* Smooth modal & drawer transitions */
+    .drawer-panel {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fade-overlay {
+      transition: opacity 0.35s ease;
+    }
+
+    /* Lens Tint Previewer Overlay Transition */
+    #tint-overlay {
+      transition: background-color 0.55s ease, mix-blend-mode 0.55s ease, opacity 0.55s ease;
+    }
+
+    /* Toast animation */
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translate(-50%, 16px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideUpFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-obsidian overflow-x-hidden">
+
+  <!-- Announcement Bar -->
+  <div class="bg-obsidian text-alabaster text-[10px] sm:text-[11px] uppercase tracking-editorial text-center py-2.5 px-4 font-medium">
+    Complimentary Express Shipping &amp; Custom Optical Fitting Worldwide
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-alabaster/90 backdrop-blur-md border-b border-hairline transition-colors duration-300">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 -ml-2 text-obsidian hover:text-gold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+          <path stroke-linecap="square" d="M3 7h18M3 12h18M3 17h18"/>
+        </svg>
+      </button>
+
+      <!-- Logo -->
+      <a href="#" class="font-serif text-xl sm:text-2xl tracking-[0.22em] uppercase font-medium text-obsidian whitespace-nowrap">
+        Aurelia<span class="text-gold ml-1">.</span>
+      </a>
+
+      <!-- Center Nav Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-10 text-[11px] uppercase tracking-editorial text-stone">
+        <a href="#collection" class="hover:text-obsidian transition-colors py-1">Collection</a>
+        <a href="#atelier" class="hover:text-obsidian transition-colors py-1">Atelier</a>
+        <a href="#lenses" class="hover:text-obsidian transition-colors py-1">Optics</a>
+        <a href="#lookbook" class="hover:text-obsidian transition-colors py-1">Lookbook</a>
+        <a href="#heritage" class="hover:text-obsidian transition-colors py-1">Heritage</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-4 sm:gap-6">
+        <!-- Search Toggle -->
+        <button id="search-toggle-btn" aria-label="Toggle search" class="p-1.5 text-obsidian hover:text-gold transition-colors">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <!-- Bag Trigger -->
+        <button id="open-cart-btn" aria-label="Open shopping bag" class="flex items-center gap-2 p-1.5 text-obsidian hover:text-gold transition-colors group">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path d="M5 8h14l-1.2 12H6.2L5 8z"/>
+            <path d="M9 8V6a3 3 0 016 0v2"/>
+          </svg>
+          <span class="hidden sm:inline text-[11px] uppercase tracking-wideui">Bag</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-medium bg-obsidian text-alabaster group-hover:bg-gold transition-colors">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div id="search-bar" class="hidden border-t border-hairline bg-alabaster px-5 sm:px-8 lg:px-12 py-4">
+      <div class="max-w-[720px] mx-auto flex items-center gap-3 border-b border-obsidian pb-2">
+        <svg class="w-4 h-4 text-stone" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+        </svg>
+        <input id="search-input" type="text" placeholder="Search frames by name, material, or style (e.g. Titanium, Tortoise)..." class="w-full bg-transparent text-sm text-obsidian placeholder:text-stone/70 focus:outline-none">
+        <button id="search-clear-btn" class="text-[11px] uppercase tracking-wideui text-stone hover:text-obsidian">Close</button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t border-hairline bg-alabaster px-6 py-6 space-y-4">
+      <a href="#collection" class="block text-xs uppercase tracking-editorial text-obsidian py-1 mobile-link">Collection</a>
+      <a href="#atelier" class="block text-xs uppercase tracking-editorial text-obsidian py-1 mobile-link">Atelier</a>
+      <a href="#lenses" class="block text-xs uppercase tracking-editorial text-obsidian py-1 mobile-link">Optics</a>
+      <a href="#lookbook" class="block text-xs uppercase tracking-editorial text-obsidian py-1 mobile-link">Lookbook</a>
+      <a href="#heritage" class="block text-xs uppercase tracking-editorial text-obsidian py-1 mobile-link">Heritage</a>
+    </div>
+  </header>
+
+  <!-- 1. Editorial Hero Section -->
+  <section class="relative w-full h-[86vh] min-h-[580px] max-h-[960px] overflow-hidden bg-obsidian">
+    <img 
+      src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=2000&q=85" 
+      alt="Aurelia Optics editorial sunglasses campaign portrait" 
+      onerror="this.src='https://placehold.co/1920x1080/141413/F9F7F4?text=AURELIA+OPTICS'"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-90"
+    />
+    <!-- Refined Editorial Gradient -->
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/25 to-obsidian/30"></div>
+
+    <div class="relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col justify-end pb-14 sm:pb-20">
+      <div class="max-w-2xl">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-alabaster/80 mb-4 flex items-center gap-3">
+          <span class="w-8 h-[1px] bg-gold inline-block"></span>
+          Autumn / Winter Capsule 2026
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[72px] text-alabaster font-normal leading-[1.04] tracking-tight mb-6">
+          Crafted for Light.<br/>Built to Endure.
+        </h1>
+        <p class="text-sm sm:text-[15px] text-alabaster/80 font-light max-w-lg leading-relaxed mb-9">
+          Small-batch architectural eyewear hand-finished in Sabae, Japan and Northern Italy using cured Mazzucchelli acetate and featherweight beta-titanium.
+        </p>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#collection" class="inline-block bg-alabaster text-obsidian text-[11px] uppercase tracking-editorial font-medium px-8 py-4 hover:bg-gold hover:text-alabaster transition-colors duration-300">
+            Explore Collection
+          </a>
+          <a href="#lookbook" class="inline-block border border-alabaster/60 text-alabaster text-[11px] uppercase tracking-editorial font-medium px-8 py-4 hover:border-alabaster hover:bg-alabaster/10 transition-colors duration-300">
+            View Lookbook
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="hidden sm:flex items-center gap-3 absolute right-12 bottom-16 text-alabaster/70 text-[10px] uppercase tracking-editorial">
+        <span>Scroll</span>
+        <span class="w-12 h-[1px] bg-alabaster/40"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Curated Collection Grid with Live Filtering & Sorting -->
+  <section id="collection" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-hairline">
+      <div>
+        <p class="text-[11px] uppercase tracking-editorial text-gold mb-3">The Permanent Collection</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-obsidian font-normal tracking-tight">Architectural Silhouettes</h2>
+      </div>
+      <p id="product-count" class="text-xs uppercase tracking-wideui text-stone">Showing 8 of 8 Editions</p>
+    </div>
+
+    <!-- Filter Tabs & Sort Controls -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 py-6 border-b border-hairline mb-12">
+      <!-- Filters -->
+      <div id="filter-tabs" class="flex items-center gap-2 sm:gap-6 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+        <button data-filter="all" class="filter-btn text-[11px] uppercase tracking-editorial whitespace-nowrap py-2 border-b-2 border-obsidian text-obsidian font-medium transition-colors">All Frames</button>
+        <button data-filter="aviator" class="filter-btn text-[11px] uppercase tracking-editorial whitespace-nowrap py-2 border-b-2 border-transparent text-stone hover:text-obsidian transition-colors">Aviator</button>
+        <button data-filter="wayfarer" class="filter-btn text-[11px] uppercase tracking-editorial whitespace-nowrap py-2 border-b-2 border-transparent text-stone hover:text-obsidian transition-colors">Wayfarer</button>
+        <button data-filter="acetate" class="filter-btn text-[11px] uppercase tracking-editorial whitespace-nowrap py-2 border-b-2 border-transparent text-stone hover:text-obsidian transition-colors">Acetate</button>
+        <button data-filter="titanium" class="filter-btn text-[11px] uppercase tracking-editorial whitespace-nowrap py-2 border-b-2 border-transparent text-stone hover:text-obsidian transition-colors">Titanium</button>
+        <button data-filter="polarized" class="filter-btn text-[11px] uppercase tracking-editorial whitespace-nowrap py-2 border-b-2 border-transparent text-stone hover:text-obsidian transition-colors">Polarized</button>
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="flex items-center gap-3 self-start lg:self-auto">
+        <label for="sort-select" class="text-[11px] uppercase tracking-wideui text-stone whitespace-nowrap">Sort by:</label>
+        <select id="sort-select" class="bg-transparent border border-hairline px-3 py-2 text-[11px] uppercase tracking-wideui text-obsidian focus:outline-none focus:border-obsidian cursor-pointer">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14">
+      <!-- Dynamically populated via JS -->
+    </div>
+  </section>
+
+  <!-- 3. Split Editorial Craftsmanship ("The Atelier") -->
+  <section id="atelier" class="border-y border-hairline bg-surface">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
+      <!-- Asymmetric Photography -->
+      <div class="relative min-h-[420px] lg:min-h-[680px] overflow-hidden bg-obsidian">
+        <img 
+          src="https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=1400&q=85" 
+          alt="Hand-finished Aurelia Optics acetate sunglasses" 
+          onerror="this.src='https://placehold.co/900x900/22201E/F9F7F4?text=The+Atelier'"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <!-- Editorial Story & Metrics -->
+      <div class="flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-16 lg:py-24">
+        <p class="text-[11px] uppercase tracking-editorial text-gold mb-4 flex items-center gap-3">
+          <span class="w-6 h-[1px] bg-gold"></span>
+          The Atelier
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-obsidian font-normal leading-[1.1] mb-6">
+          Japanese Beta-Titanium Meets Italian Acetate
+        </h2>
+        <p class="text-sm sm:text-[15px] text-stone font-light leading-relaxed mb-6">
+          Every Aurelia frame begins as raw cotton-based Mazzucchelli cellulose acetate, seasoned for 90 days in Northern Italy before being precision-milled and tumbled in beechwood chips for a deep, natural luster.
+        </p>
+        <p class="text-sm sm:text-[15px] text-stone font-light leading-relaxed mb-10">
+          Our custom five-barrel hinges and tension-balanced nose pads are forged in Sabae, Japan—delivering effortless weight distribution that disappears against the bridge of the nose.
+        </p>
+
+        <!-- Craft Metrics -->
+        <div class="grid grid-cols-2 gap-8 pt-8 border-t border-hairline">
+          <div>
+            <p class="font-serif text-4xl sm:text-5xl text-obsidian mb-1">180<span class="text-gold">+</span></p>
+            <p class="text-[11px] uppercase tracking-wideui text-stone">Hand-Finished Steps per Frame</p>
+          </div>
+          <div>
+            <p class="font-serif text-4xl sm:text-5xl text-obsidian mb-1">100<span class="text-gold">%</span></p>
+            <p class="text-[11px] uppercase tracking-wideui text-stone">UV400 Polarized Mineral Glass</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Interactive Lens Experience / Virtual Tint Previewer -->
+  <section id="lenses" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[11px] uppercase tracking-editorial text-gold mb-3">Optical Engineering</p>
+      <h2 class="font-serif text-3xl sm:text-5xl text-obsidian font-normal mb-4">Experience the Spectrum</h2>
+      <p class="text-sm text-stone font-light leading-relaxed">
+        Preview how our ground mineral-glass lenses calibrate contrast, glare, and warmth across shifting daylight conditions.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Visual Preview Frame -->
+      <div class="lg:col-span-8 relative aspect-[16/10] overflow-hidden bg-obsidian border border-hairline">
+        <img 
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85" 
+          alt="Coastal landscape viewed through Aurelia lenses"
+          onerror="this.src='https://placehold.co/1200x750/141413/F9F7F4?text=Lens+Preview'"
+          class="w-full h-full object-cover"
+        />
+        <!-- Dynamic Tint Filter Overlay -->
+        <div id="tint-overlay" class="absolute inset-0 pointer-events-none" style="background-color: rgba(20, 20, 19, 0.42); mix-blend-mode: multiply;"></div>
+        
+        <!-- Subtle Label -->
+        <div class="absolute bottom-5 left-5 bg-obsidian/80 backdrop-blur-sm text-alabaster px-4 py-2.5 text-[10px] uppercase tracking-editorial">
+          <span id="tint-badge-label">Obsidian Smoke · VLT 14%</span>
+        </div>
+      </div>
+
+      <!-- Horizontal / Vertical Switcher Controls -->
+      <div class="lg:col-span-4 flex flex-col gap-3" id="tint-controls">
+        <button data-tint="obsidian" class="tint-btn text-left p-5 border border-obsidian bg-surface transition-all duration-300">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-serif text-xl text-obsidian">Obsidian Smoke</span>
+            <span class="w-4 h-4 rounded-full bg-[#1C1C1B] border border-obsidian/20"></span>
+          </div>
+          <p class="text-xs text-stone font-light leading-relaxed">True-color neutrality for bright urban glare and open water. 14% light transmission.</p>
+        </button>
+
+        <button data-tint="amber" class="tint-btn text-left p-5 border border-hairline hover:border-obsidian/40 transition-all duration-300">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-serif text-xl text-obsidian">Warm Amber</span>
+            <span class="w-4 h-4 rounded-full bg-[#9A6B32] border border-obsidian/20"></span>
+          </div>
+          <p class="text-xs text-stone font-light leading-relaxed">Heightens depth perception and warm contrast during golden hour drives. 22% transmission.</p>
+        </button>
+
+        <button data-tint="sage" class="tint-btn text-left p-5 border border-hairline hover:border-obsidian/40 transition-all duration-300">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-serif text-xl text-obsidian">Sage Green</span>
+            <span class="w-4 h-4 rounded-full bg-[#4A5D4E] border border-obsidian/20"></span>
+          </div>
+          <p class="text-xs text-stone font-light leading-relaxed">Soothing classic botanical tint reducing eye fatigue in full Mediterranean sun. 16% transmission.</p>
+        </button>
+
+        <button data-tint="gold" class="tint-btn text-left p-5 border border-hairline hover:border-obsidian/40 transition-all duration-300">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-serif text-xl text-obsidian">Mirrored Gold</span>
+            <span class="w-4 h-4 rounded-full bg-[#C4A564] border border-obsidian/20"></span>
+          </div>
+          <p class="text-xs text-stone font-light leading-relaxed">Vapor-deposited flash mirror reflecting intense high-altitude radiation. 12% transmission.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Editorial Lookbook Grid -->
+  <section id="lookbook" class="border-t border-hairline pt-20 sm:pt-28 pb-10">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+      <div>
+        <p class="text-[11px] uppercase tracking-editorial text-gold mb-3">Campaign Journal</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-obsidian font-normal">The Lookbook</h2>
+      </div>
+      <p class="text-xs uppercase tracking-wideui text-stone">Shot on location — Lake Como &amp; Kyoto</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-1">
+      <!-- Tile 1 -->
+      <div class="relative group aspect-[4/5] overflow-hidden bg-obsidian cursor-pointer" onclick="openQuickView(1)">
+        <img 
+          src="https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=1000&q=85" 
+          alt="Lookbook frame Vespera 01"
+          onerror="this.src='https://placehold.co/800x1000/141413/F9F7F4?text=Look+01'"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-95"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent flex flex-col justify-end p-8">
+          <p class="text-[10px] uppercase tracking-editorial text-alabaster/80 mb-1">Look 01</p>
+          <p class="font-serif text-2xl text-alabaster mb-3">The Vespera 01</p>
+          <span class="text-[11px] uppercase tracking-wideui text-alabaster border-b border-alabaster/60 self-start pb-0.5 group-hover:border-gold group-hover:text-gold transition-colors">Shop Frame</span>
+        </div>
+      </div>
+
+      <!-- Tile 2 -->
+      <div class="relative group aspect-[4/5] overflow-hidden bg-obsidian cursor-pointer" onclick="openQuickView(2)">
+        <img 
+          src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=1000&q=85" 
+          alt="Lookbook frame Koji Titanium"
+          onerror="this.src='https://placehold.co/800x1000/141413/F9F7F4?text=Look+02'"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-95"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent flex flex-col justify-end p-8">
+          <p class="text-[10px] uppercase tracking-editorial text-alabaster/80 mb-1">Look 02</p>
+          <p class="font-serif text-2xl text-alabaster mb-3">The Kōji Titanium</p>
+          <span class="text-[11px] uppercase tracking-wideui text-alabaster border-b border-alabaster/60 self-start pb-0.5 group-hover:border-gold group-hover:text-gold transition-colors">Shop Frame</span>
+        </div>
+      </div>
+
+      <!-- Tile 3 -->
+      <div class="relative group aspect-[4/5] overflow-hidden bg-obsidian cursor-pointer" onclick="openQuickView(3)">
+        <img 
+          src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=85" 
+          alt="Lookbook frame Amalfi Tortoise"
+          onerror="this.src='https://placehold.co/800x1000/141413/F9F7F4?text=Look+03'"
+          class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-95"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent flex flex-col justify-end p-8">
+          <p class="text-[10px] uppercase tracking-editorial text-alabaster/80 mb-1">Look 03</p>
+          <p class="font-serif text-2xl text-alabaster mb-3">The Amalfi Tortoise</p>
+          <span class="text-[11px] uppercase tracking-wideui text-alabaster border-b border-alabaster/60 self-start pb-0.5 group-hover:border-gold group-hover:text-gold transition-colors">Shop Frame</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Heritage Quote Band -->
+  <section id="heritage" class="max-w-[920px] mx-auto px-6 py-24 text-center">
+    <p class="text-[10px] uppercase tracking-[0.26em] text-gold mb-6">House Philosophy</p>
+    <blockquote class="font-serif italic text-2xl sm:text-4xl text-obsidian leading-relaxed mb-8">
+      “A pair of eyewear should feel like an heirloom the moment it rests in your palm—quiet in its branding, unmistakable in its weight and proportion.”
+    </blockquote>
+    <p class="text-[11px] uppercase tracking-editorial text-stone">Milan · Tokyo · New York</p>
+  </section>
+
+  <!-- 7. Refined 4-Column Footer -->
+  <footer class="bg-obsidian text-alabaster border-t border-obsidian">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
+      
+      <!-- Brand Column -->
+      <div class="lg:col-span-4">
+        <a href="#" class="font-serif text-2xl tracking-[0.22em] uppercase block mb-5">
+          Aurelia<span class="text-gold ml-1">.</span>
+        </a>
+        <p class="text-xs text-alabaster/65 font-light leading-relaxed max-w-xs mb-6">
+          Independent luxury eyewear house crafting numbered editions in Japan and Italy. Designed for clarity, balance, and permanence.
+        </p>
+        <p class="text-[11px] uppercase tracking-editorial text-alabaster/50">
+          Milan · Tokyo · New York
+        </p>
+      </div>
+
+      <!-- Client Care -->
+      <div class="lg:col-span-2">
+        <h4 class="text-[11px] uppercase tracking-editorial text-gold mb-5">Client Care</h4>
+        <ul class="space-y-3 text-xs text-alabaster/70 font-light">
+          <li><a href="#collection" class="hover:text-alabaster transition-colors">Shop Collection</a></li>
+          <li><a href="#atelier" class="hover:text-alabaster transition-colors">Craft &amp; Materials</a></li>
+          <li><a href="#lenses" class="hover:text-alabaster transition-colors">Lens Guide</a></li>
+          <li><a href="#" class="hover:text-alabaster transition-colors">Shipping &amp; Returns</a></li>
+          <li><a href="#" class="hover:text-alabaster transition-colors">Optical Fitting</a></li>
+        </ul>
+      </div>
+
+      <!-- Ateliers -->
+      <div class="lg:col-span-2">
+        <h4 class="text-[11px] uppercase tracking-editorial text-gold mb-5">Flagships</h4>
+        <ul class="space-y-3 text-xs text-alabaster/70 font-light">
+          <li>Via Brera 14, Milan</li>
+          <li>Minami-Aoyama 5-Chome, Tokyo</li>
+          <li>84 Mercer St, New York</li>
+          <li>By Private Appointment</li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-4">
+        <h4 class="text-[11px] uppercase tracking-editorial text-gold mb-5">Private Dispatch</h4>
+        <p class="text-xs text-alabaster/70 font-light leading-relaxed mb-5">
+          Receive early access to numbered capsule releases and private salon fittings.
+        </p>
+        <form id="newsletter-form" class="flex border-b border-alabaster/30 pb-2 focus-within:border-gold transition-colors">
+          <input id="newsletter-email" type="email" required placeholder="Your email address" class="w-full bg-transparent text-xs text-alabaster placeholder:text-alabaster/40 focus:outline-none">
+          <button type="submit" class="text-[11px] uppercase tracking-editorial text-alabaster hover:text-gold transition-colors pl-4 whitespace-nowrap">
+            Join
+          </button>
+        </form>
+        <p id="newsletter-msg" class="hidden text-xs text-gold mt-3">Thank you. You are now subscribed to the Aurelia Dispatch.</p>
+      </div>
+    </div>
+
+    <div class="border-t border-alabaster/10">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] uppercase tracking-wideui text-alabaster/45">
+        <p>&copy; 2026 Aurelia Optics. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-alabaster transition-colors">Privacy</a>
+          <a href="#" class="hover:text-alabaster transition-colors">Terms</a>
+          <a href="#" class="hover:text-alabaster transition-colors">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Quick View Modal -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="qv-overlay" class="fade-overlay absolute inset-0 bg-obsidian/65 backdrop-blur-sm"></div>
+    
+    <div class="relative z-10 w-full max-w-4xl bg-alabaster border border-hairline grid grid-cols-1 md:grid-cols-2 overflow-hidden max-h-[90vh]">
+      <!-- Close Button -->
+      <button id="qv-close-btn" aria-label="Close modal" class="absolute top-4 right-4 z-20 w-9 h-9 bg-alabaster/90 flex items-center justify-center text-obsidian hover:text-gold transition-colors border border-hairline">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <!-- Image -->
+      <div class="bg-surface aspect-square md:aspect-auto md:h-full overflow-hidden">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Details -->
+      <div class="p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <p id="qv-tag" class="text-[10px] uppercase tracking-editorial text-gold mb-2"></p>
+          <h3 id="qv-title" class="font-serif text-3xl text-obsidian font-normal mb-2"></h3>
+          <p id="qv-price" class="text-sm font-medium text-obsidian mb-6"></p>
+          <p id="qv-desc" class="text-xs sm:text-[13px] text-stone font-light leading-relaxed mb-6"></p>
+
+          <!-- Finish Selector -->
+          <div class="mb-6">
+            <p class="text-[10px] uppercase tracking-editorial text-stone mb-3">
+              Finish: <span id="qv-selected-color" class="text-obsidian font-medium"></span>
+            </p>
+            <div id="qv-swatches" class="flex items-center gap-3"></div>
+          </div>
+
+          <!-- Technical Specs -->
+          <div class="border-t border-hairline pt-5 space-y-2 text-[11px] text-stone mb-8">
+            <div class="flex justify-between">
+              <span class="uppercase tracking-wideui">Dimensions (mm)</span>
+              <span id="qv-dims" class="text-obsidian font-medium"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="uppercase tracking-wideui">Lenses</span>
+              <span class="text-obsidian font-medium">UV400 Polarized Mineral Glass</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="uppercase tracking-wideui">Origin</span>
+              <span id="qv-origin" class="text-obsidian font-medium"></span>
+            </div>
+          </div>
+        </div>
+
+        <button id="qv-add-btn" class="w-full bg-obsidian text-alabaster text-[11px] uppercase tracking-editorial py-4 hover:bg-gold transition-colors">
+          Add to Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div id="cart-drawer-container" class="fixed inset-0 z-50 hidden">
+    <div id="cart-overlay" class="fade-overlay absolute inset-0 bg-obsidian/55 backdrop-blur-[2px] opacity-0"></div>
+    
+    <aside id="cart-panel" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-alabaster border-l border-hairline flex flex-col translate-x-full">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-hairline flex items-center justify-between">
+        <h3 class="font-serif text-2xl text-obsidian font-normal">Shopping Bag (<span id="drawer-count">0</span>)</h3>
+        <button id="close-cart-btn" aria-label="Close bag" class="p-1.5 text-obsidian hover:text-gold transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- Free Shipping Progress -->
+      <div class="px-6 py-3.5 bg-surface border-b border-hairline">
+        <p id="shipping-text" class="text-[11px] text-obsidian mb-2">Complimentary express shipping unlocked on all orders.</p>
+        <div class="w-full h-[2px] bg-hairline overflow-hidden">
+          <div id="shipping-bar" class="h-full bg-gold transition-all duration-500" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- Items List -->
+      <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Footer Summary -->
+      <div class="px-6 py-6 border-t border-hairline bg-alabaster">
+        <div class="flex items-center justify-between mb-2 text-xs">
+          <span class="uppercase tracking-wideui text-stone">Subtotal</span>
+          <span id="cart-subtotal" class="text-base font-medium text-obsidian">$0</span>
+        </div>
+        <p class="text-[11px] text-stone font-light mb-5">Taxes and duties included at checkout.</p>
+        <button id="checkout-btn" class="w-full bg-obsidian text-alabaster text-[11px] uppercase tracking-editorial py-4 hover:bg-gold transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-obsidian text-alabaster px-6 py-3.5 text-[11px] uppercase tracking-editorial border border-gold/40 shadow-lg">
+    <span id="toast-msg">Added to your bag</span>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // Curated Luxury Eyewear Catalog (8 Distinct Models with verified Unsplash Photos)
+    const products = [
+      {
+        id: 1,
+        name: "The Vespera 01",
+        materialTag: "Mazzucchelli Acetate",
+        categories: ["wayfarer", "acetate", "polarized"],
+        price: 340,
+        dims: "50 / 21 / 145",
+        origin: "Handcrafted in Milan, Italy",
+        desc: "A bold architectural square silhouette sculpted from 8mm cured cellulose acetate with chamfered inner edges and polarized mineral-glass lenses.",
+        image: "https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Obsidian Black", hex: "#171716" },
+          { name: "Havana Tortoise", hex: "#6B4423" },
+          { name: "Warm Champagne", hex: "#C8B89D" }
+        ]
+      },
+      {
+        id: 2,
+        name: "The Kōji Titanium",
+        materialTag: "Beta-Titanium",
+        categories: ["aviator", "titanium", "polarized"],
+        price: 490,
+        dims: "54 / 18 / 145",
+        origin: "Forged in Sabae, Japan",
+        desc: "Ultra-lightweight double-bridge aviator engineered from pure Japanese beta-titanium with custom engraved filigree temples.",
+        image: "https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Brushed Gold", hex: "#9A7B4F" },
+          { name: "Gunmetal", hex: "#4D4E50" },
+          { name: "Matte Onyx", hex: "#1E1E1E" }
+        ]
+      },
+      {
+        id: 3,
+        name: "The Amalfi Tortoise",
+        materialTag: "Italian Acetate",
+        categories: ["wayfarer", "acetate"],
+        price: 310,
+        dims: "49 / 22 / 145",
+        origin: "Handcrafted in Belluno, Italy",
+        desc: "Inspired by 1960s Mediterranean cinema, featuring a softly sculpted keyhole bridge and rich amber tortoise mottling.",
+        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Classic Tortoise", hex: "#7A4F2A" },
+          { name: "Espresso", hex: "#38281D" }
+        ]
+      },
+      {
+        id: 4,
+        name: "The Solis Aviator",
+        materialTag: "Titanium & Acetate",
+        categories: ["aviator", "titanium", "polarized"],
+        price: 425,
+        dims: "56 / 17 / 148",
+        origin: "Forged in Sabae, Japan",
+        desc: "A refined teardrop silhouette balanced with subtle acetate temple tips and anti-reflective sage green mineral lenses.",
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Antique Gold", hex: "#B08D57" },
+          { name: "Brushed Silver", hex: "#A8A9AD" }
+        ]
+      },
+      {
+        id: 5,
+        name: "The Brera Noir",
+        materialTag: "Cured Acetate",
+        categories: ["wayfarer", "acetate", "polarized"],
+        price: 295,
+        dims: "48 / 21 / 143",
+        origin: "Handcrafted in Milan, Italy",
+        desc: "Compact, commanding proportion finished in deep mirror-polished onyx with exposed five-barrel gold-plated hinges.",
+        image: "https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Noir Gloss", hex: "#141413" },
+          { name: "Smoke Grey", hex: "#595957" }
+        ]
+      },
+      {
+        id: 6,
+        name: "The Kyoto Wire",
+        materialTag: "Pure Titanium",
+        categories: ["titanium", "polarized"],
+        price: 460,
+        dims: "47 / 22 / 145",
+        origin: "Forged in Sabae, Japan",
+        desc: "Minimalist round optical geometry milled from a single sheet of flexible titanium. Virtually weightless all-day wear.",
+        image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Raw Titanium", hex: "#8B8C89" },
+          { name: "Champagne Gold", hex: "#C2A878" }
+        ]
+      },
+      {
+        id: 7,
+        name: "The Como Shield",
+        materialTag: "Acetate & Steel",
+        categories: ["acetate", "polarized"],
+        price: 365,
+        dims: "52 / 20 / 145",
+        origin: "Handcrafted in Milan, Italy",
+        desc: "Sleek, sharp-angled browline profile pairing warm stone acetate with polarized amber lenses for effortless contrast.",
+        image: "https://images.unsplash.com/photo-1556306535-0f09a537f0a3?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Warm Amber", hex: "#9A7B4F" },
+          { name: "Obsidian", hex: "#141413" }
+        ]
+      },
+      {
+        id: 8,
+        name: "The Mercer Navigator",
+        materialTag: "Titanium Core",
+        categories: ["aviator", "titanium"],
+        price: 285,
+        dims: "55 / 18 / 145",
+        origin: "Handcrafted in Belluno, Italy",
+        desc: "Crisp squared-off navigator silhouette uniting understated New York tailoring with Japanese optical precision.",
+        image: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=85",
+        colors: [
+          { name: "Dark Bronze", hex: "#5C4738" },
+          { name: "Matte Black", hex: "#20201E" }
+        ]
+      }
+    ];
+
+    // State
+    let currentFilter = 'all';
+    let currentSort = 'featured';
+    let searchQuery = '';
+    let cart = [];
+    let qvProduct = null;
+    let qvSelectedColor = '';
+
+    // DOM Elements
+    const productGrid = document.getElementById('product-grid');
+    const productCount = document.getElementById('product-count');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sortSelect = document.getElementById('sort-select');
+    const searchToggleBtn = document.getElementById('search-toggle-btn');
+    const searchBar = document.getElementById('search-bar');
+    const searchInput = document.getElementById('search-input');
+    const searchClearBtn = document.getElementById('search-clear-btn');
+
+    // Render Products
+    function renderProducts() {
+      let filtered = products.filter(p => {
+        const matchesFilter = currentFilter === 'all' || p.categories.includes(currentFilter);
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.materialTag.toLowerCase().includes(q) || p.categories.some(c => c.includes(q));
+        return matchesFilter && matchesSearch;
+      });
+
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      productCount.textContent = `Showing ${filtered.length} of ${products.length} Editions`;
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = `
+          <div class="col-span-full py-20 text-center">
+            <p class="font-serif text-2xl text-obsidian mb-2">No frames matched your selection</p>
+            <p class="text-xs text-stone">Try clearing your search or selecting another category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map(p => `
+        <article class="product-card group flex flex-col">
+          <div class="product-img-wrap relative aspect-[4/5] bg-surface overflow-hidden mb-4 border border-hairline/70 cursor-pointer" onclick="openQuickView(${p.id})">
+            <img 
+              src="${p.image}" 
+              alt="${p.name}" 
+              onerror="this.src='https://placehold.co/600x750/E6E2DC/141413?text=${encodeURIComponent(p.name)}'"
+              class="w-full h-full object-cover"
+            />
+            <!-- Subtle Quick Actions Bar on Hover -->
+            <div class="quick-action-bar absolute inset-x-0 bottom-0 grid grid-cols-2 bg-obsidian text-alabaster text-[10px] uppercase tracking-editorial">
+              <button onclick="event.stopPropagation(); openQuickView(${p.id})" class="py-3.5 hover:bg-obsidian/80 border-r border-alabaster/20 transition-colors">
+                Quick View
+              </button>
+              <button onclick="event.stopPropagation(); addToCart(${p.id}, '${p.colors[0].name}')" class="py-3.5 hover:bg-gold transition-colors">
+                + Add to Bag
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-start justify-between gap-2 mb-1">
+            <h3 class="font-serif text-xl text-obsidian font-normal cursor-pointer hover:text-gold transition-colors" onclick="openQuickView(${p.id})">${p.name}</h3>
+            <span class="text-sm text-obsidian font-medium">$${p.price}</span>
+          </div>
+          <p class="text-[11px] uppercase tracking-wideui text-stone mb-3">${p.materialTag}</p>
+          
+          <!-- Swatches -->
+          <div class="flex items-center gap-2 mt-auto">
+            ${p.colors.map((c, idx) => `
+              <button 
+                title="${c.name}" 
+                onclick="openQuickView(${p.id}, '${c.name}')"
+                class="w-3.5 h-3.5 rounded-full border ${idx === 0 ? 'border-obsidian p-[1px]' : 'border-hairline'} hover:border-obsidian transition-colors"
+                style="background-color: ${c.hex};"
+              ></button>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Events
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('border-obsidian', 'text-obsidian', 'font-medium');
+          b.classList.add('border-transparent', 'text-stone');
+        });
+        btn.classList.add('border-obsidian', 'text-obsidian', 'font-medium');
+        btn.classList.remove('border-transparent', 'text-stone');
+        currentFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderProducts();
+    });
+
+    // Search Toggle
+    searchToggleBtn.addEventListener('click', () => {
+      searchBar.classList.toggle('hidden');
+      if (!searchBar.classList.contains('hidden')) searchInput.focus();
+    });
+    searchClearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchBar.classList.add('hidden');
+      renderProducts();
+    });
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Mobile Nav Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileMenuBtn.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileNav.classList.add('hidden'));
+    });
+
+    // Quick View Modal
+    const qvModal = document.getElementById('quick-view-modal');
+    const qvCloseBtn = document.getElementById('qv-close-btn');
+    const qvOverlay = document.getElementById('qv-overlay');
+
+    window.openQuickView = function(id, preferredColor) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      qvProduct = p;
+      qvSelectedColor = preferredColor || p.colors[0].name;
+
+      document.getElementById('qv-img').src = p.image;
+      document.getElementById('qv-img').alt = p.name;
+      document.getElementById('qv-tag').textContent = p.materialTag;
+      document.getElementById('qv-title').textContent = p.name;
+      document.getElementById('qv-price').textContent = `$${p.price}`;
+      document.getElementById('qv-desc').textContent = p.desc;
+      document.getElementById('qv-dims').textContent = p.dims;
+      document.getElementById('qv-origin').textContent = p.origin;
+      document.getElementById('qv-selected-color').textContent = qvSelectedColor;
+
+      const swatchWrap = document.getElementById('qv-swatches');
+      swatchWrap.innerHTML = p.colors.map(c => `
+        <button 
+          type="button"
+          onclick="selectQvColor('${c.name}', this)"
+          title="${c.name}"
+          class="qv-swatch w-7 h-7 rounded-full border-2 ${c.name === qvSelectedColor ? 'border-obsidian scale-105' : 'border-transparent'} transition-all"
+          style="background-color: ${c.hex}; outline: 1px solid #E6E2DC;"
+        ></button>
+      `).join('');
+
+      qvModal.classList.remove('hidden');
+      qvModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.selectQvColor = function(name, el) {
+      qvSelectedColor = name;
+      document.getElementById('qv-selected-color').textContent = name;
+      document.querySelectorAll('.qv-swatch').forEach(s => {
+        s.classList.remove('border-obsidian', 'scale-105');
+        s.classList.add('border-transparent');
+      });
+      el.classList.add('border-obsidian', 'scale-105');
+      el.classList.remove('border-transparent');
+    };
+
+    function closeQuickView() {
+      qvModal.classList.add('hidden');
+      qvModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    qvCloseBtn.addEventListener('click', closeQuickView);
+    qvOverlay.addEventListener('click', closeQuickView);
+
+    document.getElementById('qv-add-btn').addEventListener('click', () => {
+      if (qvProduct) {
+        addToCart(qvProduct.id, qvSelectedColor);
+        closeQuickView();
+      }
+    });
+
+    // Lens Tint Previewer
+    const tintConfigs = {
+      obsidian: { bg: 'rgba(20, 20, 19, 0.42)', blend: 'multiply', label: 'Obsidian Smoke · VLT 14%' },
+      amber: { bg: 'rgba(154, 107, 50, 0.42)', blend: 'multiply', label: 'Warm Amber · VLT 22%' },
+      sage: { bg: 'rgba(74, 93, 78, 0.46)', blend: 'multiply', label: 'Sage Green · VLT 16%' },
+      gold: { bg: 'rgba(196, 165, 100, 0.38)', blend: 'soft-light', label: 'Mirrored Gold · VLT 12%' }
+    };
+
+    document.querySelectorAll('.tint-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tint-btn').forEach(b => {
+          b.classList.remove('border-obsidian', 'bg-surface');
+          b.classList.add('border-hairline');
+        });
+        btn.classList.add('border-obsidian', 'bg-surface');
+        btn.classList.remove('border-hairline');
+
+        const cfg = tintConfigs[btn.dataset.tint];
+        const overlay = document.getElementById('tint-overlay');
+        overlay.style.backgroundColor = cfg.bg;
+        overlay.style.mixBlendMode = cfg.blend;
+        document.getElementById('tint-badge-label').textContent = cfg.label;
+      });
+    });
+
+    // Shopping Bag Drawer Logic
+    const cartContainer = document.getElementById('cart-drawer-container');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartPanel = document.getElementById('cart-panel');
+    const openCartBtn = document.getElementById('open-cart-btn');
+    const closeCartBtn = document.getElementById('close-cart-btn');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartBadge = document.getElementById('cart-badge');
+    const drawerCount = document.getElementById('drawer-count');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    function openCart() {
+      cartContainer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartOverlay.classList.remove('opacity-0');
+        cartPanel.classList.remove('translate-x-full');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      cartOverlay.classList.add('opacity-0');
+      cartPanel.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartContainer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 380);
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    window.addToCart = function(productId, colorName) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      const existing = cart.find(item => item.id === productId && item.color === colorName);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, color: colorName, qty: 1 });
+      }
+      renderCart();
+      showToast(`${p.name} added to your bag`);
+      openCart();
+    };
+
+    window.updateQty = function(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderCart();
+    };
+
+    window.removeItem = function(index) {
+      cart.splice(index, 1);
+      renderCart();
+    };
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartBadge.textContent = totalItems;
+      drawerCount.textContent = totalItems;
+      cartSubtotal.textContent = `$${subtotal.toLocaleString()}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <p class="font-serif text-2xl text-obsidian mb-2">Your bag is empty</p>
+            <p class="text-xs text-stone font-light mb-6">Explore our numbered acetate and titanium editions.</p>
+            <button onclick="closeCart()" class="text-[11px] uppercase tracking-editorial border-b border-obsidian pb-1 hover:text-gold hover:border-gold transition-colors">Continue Exploring</button>
+          </div>
+        `;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-4 pb-6 border-b border-hairline">
+          <div class="w-20 h-24 bg-surface border border-hairline overflow-hidden shrink-0">
+            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-serif text-lg text-obsidian leading-tight">${item.name}</h4>
+                <button onclick="removeItem(${idx})" class="text-[10px] uppercase tracking-wideui text-stone hover:text-obsidian">Remove</button>
+              </div>
+              <p class="text-[11px] text-stone mt-0.5">${item.color}</p>
+            </div>
+            <div class="flex items-center justify-between mt-3">
+              <div class="flex items-center border border-hairline">
+                <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 text-xs text-obsidian hover:bg-surface transition-colors">−</button>
+                <span class="w-8 text-center text-xs">${item.qty}</span>
+                <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 text-xs text-obsidian hover:bg-surface transition-colors">+</button>
+              </div>
+              <span class="text-xs font-medium text-obsidian">$${(item.price * item.qty).toLocaleString()}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      cart = [];
+      renderCart();
+      closeCart();
+      showToast('Order confirmed — complimentary express shipping scheduled.');
+    });
+
+    // Newsletter Inline Confirmation
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById).classList.remove('hidden');
+    });
+
+    // Toast Utility
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-enter');
+      }, 3200);
+    }
+
+    // Initialize
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
